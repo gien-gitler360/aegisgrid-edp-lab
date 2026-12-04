@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisGrid — Emergency Operations Dashboard</title>
+  <style>
+    :root {
+      --bg-page: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-card: #0b1220;
+      --text-primary: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-subtle: #334155;
+      --accent-blue: #38bdf8;
+      --critical-bg: #450a0a;
+      --critical-border: #ef4444;
+      --warning-bg: #422006;
+      --warning-border: #f59e0b;
+      --info-bg: #082f49;
+      --info-border: #0ea5e9;
+      --focus-ring: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--focus-ring);
+      color: #000;
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.25rem 1.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      margin: 0.25rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .controls-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .controls-panel h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background-color: #334155;
+      color: var(--text-primary);
+      transition: background-color 0.15s ease;
+    }
+
+    button:hover {
+      background-color: #475569;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .btn-critical {
+      background-color: #991b1b;
+      border-color: var(--critical-border);
+    }
+
+    .btn-critical:hover {
+      background-color: #b91c1c;
+    }
+
+    .btn-warning {
+      background-color: #92400e;
+      border-color: var(--warning-border);
+    }
+
+    .btn-warning:hover {
+      background-color: #b45309;
+    }
+
+    .btn-dismiss {
+      margin-top: 0.75rem;
+      background-color: #1e3a8a;
+      border-color: var(--accent-blue);
+    }
+
+    .btn-dismiss:hover {
+      background-color: #1d4ed8;
+    }
+
+    .sr-status-banner {
+      background-color: var(--bg-surface);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+
+    .sr-status-banner[role="alert"] {
+      background-color: var(--critical-bg);
+      border-left-color: var(--critical-border);
+    }
+
+    .incident-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .incident-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--info-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .incident-card--critical {
+      background-color: var(--critical-bg);
+      border-left-color: var(--critical-border);
+    }
+
+    .incident-card--warning {
+      background-color: var(--warning-bg);
+      border-left-color: var(--warning-border);
+    }
+
+    .incident-card__header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .severity-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background-color: #0f172a;
+      border: 1px solid currentColor;
+    }
+
+    .incident-card__time {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .incident-card__message {
+      margin: 0.25rem 0;
+      word-break: break-word;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to Incident Dashboard</a>
+
+  <header>
+    <h1>AegisGrid Emergency Operations Dashboard</h1>
+    <p>Decoupled Telemetry &amp; Incident Alert Subsystem (WCAG 2.2 &amp; XSS-Safe)</p>
+  </header>
+
+  <main id="main-content">
+    <section class="controls-panel" aria-labelledby="sim-heading">
+      <h2 id="sim-heading">Operator Telemetry Simulator</h2>
+      <div class="button-group">
+        <button type="button" id="btn-trigger-critical" class="btn-critical">
+          Simulate Critical Alert
+        </button>
+        <button type="button" id="btn-trigger-warning" class="btn-warning">
+          Simulate Warning Alert
+        </button>
+        <button type="button" id="btn-trigger-xss">
+          Test XSS Payload (Safe Render)
+        </button>
+        <button type="button" id="btn-toggle-widget">
+          Destroy Widget (Test Teardown)
+        </button>
+      </div>
+    </section>
+
+    <div id="widget-mount-point" aria-label="Incident Widget Container"></div>
+  </main>
+
+  <footer>
+    AegisGrid Municipal Infrastructure Monitoring &mdash; IT 307/307L Module IV Capstone
+  </footer>
+
+  <script type="module">
+    import { AlertStateModel } from './AlertStateModel.js';
+    import { IncidentWidget } from './IncidentWidget.js';
+
+    const model = new AlertStateModel();
+    const mountPoint = document.getElementById('widget-mount-point');
+    let widget = new IncidentWidget(model, mountPoint);
+    let incidentCounter = 1000;
+
+    const btnCritical = document.getElementById('btn-trigger-critical');
+    const btnWarning = document.getElementById('btn-trigger-warning');
+    const btnXss = document.getElementById('btn-trigger-xss');
+    const btnToggle = document.getElementById('btn-toggle-widget');
+
+    btnCritical.addEventListener('click', () => {
+      incidentCounter += 1;
+      model.triggerAlert(
+        `INC-${incidentCounter}`,
+        'critical',
+        'Substation B4 transformer temperature exceeded 95 C threshold.'
+      );
+    });
+
+    btnWarning.addEventListener('click', () => {
+      incidentCounter += 1;
+      model.triggerAlert(
+        `INC-${incidentCounter}`,
+        'warning',
+        'Sector 7 water main pressure fluctuating below nominal baseline.'
+      );
+    });
+
+    btnXss.addEventListener('click', () => {
+      incidentCounter += 1;
+      model.triggerAlert(
+        `INC-${incidentCounter}`,
+        'critical',
+        '<img src=x onerror=alert("XSS")> Malicious sensor label neutralized via textContent'
+      );
+    });
+
+    btnToggle.addEventListener('click', () => {
+      if (widget && !widget.isDestroyed) {
+        widget.destroy();
+        widget = null;
+        btnToggle.textContent = 'Mount Widget';
+      } else {
+        widget = new IncidentWidget(model, mountPoint);
+        btnToggle.textContent = 'Destroy Widget (Test Teardown)';
+      }
+    });
+  </script>
+</body>
+</html>

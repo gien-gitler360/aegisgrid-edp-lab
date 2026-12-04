@@ -1,6 +1,6 @@
 # AegisGrid — Decoupled Incident Telemetry & Alert System
 
-![AegisGrid CI](https://github.com/gien-gitler360/aegisgrid-edp-lab/actions/workflows/ci.yml/badge.svg)
+![AegisGrid CI](https://github.com/YOUR_USERNAME/aegisgrid-edp-lab/actions/workflows/ci.yml/badge.svg)
 
 Core event-driven telemetry ingestion and operator alert subsystem for **AegisGrid**, a municipal infrastructure monitoring platform. Built for **IT 307/307L Event-Driven Programming (Module IV Capstone Lab)** using zero third-party runtime or testing dependencies.
 
