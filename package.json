@@ -1,0 +1,24 @@
+{
+  "name": "aegisgrid-edp-lab",
+  "version": "1.0.0",
+  "description": "AegisGrid Decoupled Incident Telemetry & Alert System \u2014 IT 307/307L Module IV Capstone Lab",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:verbose": "node --test --test-reporter=spec"
+  },
+  "keywords": [
+    "event-driven-programming",
+    "EventTarget",
+    "CustomEvent",
+    "EventEmitter",
+    "node:test",
+    "wcag-2.2",
+    "xss-prevention"
+  ],
+  "author": "AegisGrid Full-Stack Engineering",
+  "license": "MIT"
+}
